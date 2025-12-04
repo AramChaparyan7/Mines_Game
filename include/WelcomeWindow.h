@@ -19,6 +19,7 @@ public:
 
 private:
     QLabel* entry;
+    QLabel* diffChoose;
     QPushButton* rules;
     QPushButton* about;
     QPushButton* easy;
