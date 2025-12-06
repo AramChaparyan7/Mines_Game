@@ -25,6 +25,22 @@ MainWindow::MainWindow(int rows, int cols, int mines, QWidget *parent)
     changeDiff->addAction(hard);
     setActions();
 
+    setPanel(rows, cols, mines);
+    setBoard(rows, cols, mines);
+
+    QVBoxLayout* vlayout = new QVBoxLayout();
+    QHBoxLayout* hlayout = new QHBoxLayout();
+    hlayout->addWidget(statusPanel);
+    hlayout->setAlignment(Qt::AlignTop);
+    vlayout->addLayout(hlayout);
+    vlayout->addWidget(board);
+    vlayout->setAlignment(board, Qt::AlignCenter);
+    QWidget* central = new QWidget(this);
+    setCentralWidget(central);
+    central->setLayout(vlayout);
+}
+
+void MainWindow::setPanel(int rows, int cols, int mines) {
     statusPanel = new StatusPanel(mines);
     statusPanel->show();
     connect(statusPanel, &StatusPanel::backtoMenu, this, [=]() {
@@ -39,13 +55,6 @@ MainWindow::MainWindow(int rows, int cols, int mines, QWidget *parent)
         main->show();
         this->close();
     });
-
-
-    QHBoxLayout* layout = new QHBoxLayout();
-    layout->addWidget(statusPanel);
-    QWidget* central = new QWidget(this);
-    setCentralWidget(central);
-    central->setLayout(layout);
 }
 
 void MainWindow::setActions() {
@@ -89,5 +98,11 @@ void MainWindow::setActions() {
         this->close();
     });
 }
+
+void MainWindow::setBoard(int rows, int cols, int mines) {
+    board = new BoardWidget(rows, cols, mines, this);
+    board->show();
+}
+
 
 MainWindow::~MainWindow() {}

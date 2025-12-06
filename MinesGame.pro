@@ -4,6 +4,8 @@ TEMPLATE = app
 TARGET = MyQtApp
 
 SOURCES += \
+    src/boardwidget.cpp \
+    src/cell.cpp \
     src/StatusPanel.cpp \
     src/WelcomeWindow.cpp \
     src/main.cpp \
@@ -12,6 +14,8 @@ SOURCES += \
 HEADERS += \
     include/StatusPanel.h \
     include/WelcomeWindow.h \
+    include/boardwidget.h \
+    include/cell.h \
     include/mainwindow.h \
 
 RESOURCES += \
