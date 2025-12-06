@@ -1,7 +1,8 @@
 <RCC>
-    <qresource prefix="/icons">
+    <qresource prefix="/i">
         <file>icons/flag.png</file>
         <file>icons/mine.png</file>
-        <file>icons/app_icon.jpeg</file>
+        <file>icons/app_icon.png</file>
+        <file>WelcomeStyle.qss</file>
     </qresource>
 </RCC>

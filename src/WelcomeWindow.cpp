@@ -2,6 +2,12 @@
 
 WelcomeWindow::WelcomeWindow() {
     setWindowTitle("WelcomeWindow");
+    setWindowIcon(QIcon(":/icons/app_icon.png"));
+
+    QFile file(":/WelcomeStyle.qss");
+    if(file.open(QFile::ReadOnly)) {
+        setStyleSheet(file.readAll());
+    }
     entry = new QLabel("Welcome to mine game", this);
     diffChoose = new QLabel("Set difficulty", this);
     entry->setAlignment(Qt::AlignCenter);
@@ -13,10 +19,10 @@ WelcomeWindow::WelcomeWindow() {
     about = new QPushButton("About", this);
 
 
-    QHBoxLayout* gamemod = new QHBoxLayout(this);
-    QVBoxLayout* layout = new QVBoxLayout(this);
-    QHBoxLayout* aboutlayout = new QHBoxLayout(this);
-    QHBoxLayout* rulelayout = new QHBoxLayout(this);
+    QHBoxLayout* gamemod = new QHBoxLayout();
+    QVBoxLayout* layout = new QVBoxLayout();
+    QHBoxLayout* aboutlayout = new QHBoxLayout();
+    QHBoxLayout* rulelayout = new QHBoxLayout();
     gamemod->addWidget(easy);
     gamemod->addWidget(medium);
     gamemod->addWidget(hard);
@@ -46,6 +52,9 @@ WelcomeWindow::WelcomeWindow() {
         "6. Clear the board without hitting a mine to win.";
 
 
+    connect(easy, &QPushButton::clicked, [=]() {difficultySelected(9, 9, 10);});
+    connect(medium, &QPushButton::clicked, [=]() {difficultySelected(16, 16, 40);});
+    connect(hard, &QPushButton::clicked, [=]() {difficultySelected(16, 30, 99);});
     connect(about, &QPushButton::clicked, [=]() {QMessageBox::information(this, "About", "Mines Game\nDeveloper: Aram Chaparyan\nTechnologies: Qt Widgets, C++\nPurpose: Educational project");});
     connect(rules, &QPushButton::clicked, [=]() {QMessageBox::information(this, "Rules", rule);});
 };
@@ -53,5 +62,8 @@ WelcomeWindow::WelcomeWindow() {
 WelcomeWindow::~WelcomeWindow() {}
 
 void WelcomeWindow::difficultySelected(int rows, int cols, int mines) {
-
+    MainWindow* main  = new MainWindow(rows, cols, mines);
+    main->setAttribute(Qt::WA_DeleteOnClose);
+    main->show();
+    this->close();
 }
