@@ -5,7 +5,7 @@ QWidget {
     font-size: 16px;
 }
 
-QLabel#titleLabel {
+QLabel {
     font-size: 32px;
     font-weight: bold;
     color: #ffdd57;
@@ -31,17 +31,17 @@ QPushButton:pressed {
 }
 
 
-QPushButton#smallButton {
+QPushButton#helpButton {
     background-color: #99aab5;
     color: #2c2f33;
     font-size: 14px;
     padding: 6px 12px;
 }
 
-QPushButton#smallButton:hover {
+QPushButton#helpButton:hover {
     background-color: #7f8c95;
 }
 
-QPushButton#smallButton:pressed {
+QPushButton#helpButton:pressed {
     background-color: #6b777f;
-}
+} give more style to labels

@@ -3,11 +3,14 @@
 
 #include "boardwidget.h"
 #include "StatusPanel.h"
+#include <iostream>
 #include <QDebug>
 #include <QLabel>
 #include <QMainWindow>
 #include <QMenuBar>
 #include <QPushButton>
+#include <QGuiApplication>
+#include <QScreen>
 
 class StatusPanel;
 
@@ -23,6 +26,10 @@ public:
     void cellLeftCLicked(int row, int col);
     void cellRightCLicked(int row, int col);
     ~MainWindow();
+signals:
+    void startNewGame(int rows, int cols, int mines);
+    void openWelcomeWindow();
+    void exitGame();
 
 private:
     BoardWidget* board;

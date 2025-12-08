@@ -1,6 +1,11 @@
 #include "WelcomeWindow.h"
 
-WelcomeWindow::WelcomeWindow() {
+WelcomeWindow::WelcomeWindow(QWidget* parent) : QMainWindow(parent){
+//    QRect screenGeometry = QGuiApplication::primaryScreen()->geometry();
+//    int x = (screenGeometry.width() - this->width()) / 2;
+//    int y = (screenGeometry.height() - this->height()) / 2;
+//    move(x, y);
+
     setWindowTitle("WelcomeWindow");
     setWindowIcon(QIcon(":/icons/app_icon.png"));
 
@@ -17,7 +22,8 @@ WelcomeWindow::WelcomeWindow() {
     hard = new QPushButton("Hard 16X30 99 mines", this);
     rules = new QPushButton("Rules of the game", this);
     about = new QPushButton("About", this);
-
+    rules->setObjectName("helpButton");
+    about->setObjectName("helpButton");
 
     QHBoxLayout* gamemod = new QHBoxLayout();
     QVBoxLayout* layout = new QVBoxLayout();
@@ -51,7 +57,6 @@ WelcomeWindow::WelcomeWindow() {
         "5. Use right-click to place or remove a flag on a suspected mine.\n"
         "6. Clear the board without hitting a mine to win.";
 
-
     connect(easy, &QPushButton::clicked, [=]() {difficultySelected(9, 9, 10);});
     connect(medium, &QPushButton::clicked, [=]() {difficultySelected(16, 16, 40);});
     connect(hard, &QPushButton::clicked, [=]() {difficultySelected(16, 30, 99);});
@@ -60,10 +65,3 @@ WelcomeWindow::WelcomeWindow() {
 };
 
 WelcomeWindow::~WelcomeWindow() {}
-
-void WelcomeWindow::difficultySelected(int rows, int cols, int mines) {
-    MainWindow* main  = new MainWindow(rows, cols, mines);
-    main->setAttribute(Qt::WA_DeleteOnClose);
-    main->show();
-    this->close();
-}

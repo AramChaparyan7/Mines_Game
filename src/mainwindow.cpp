@@ -3,9 +3,22 @@
 MainWindow::MainWindow(int rows, int cols, int mines, QWidget *parent)
     : QMainWindow(parent)
 {
+    QFile file(":/Game.qss");
+    if(file.open(QFile::ReadOnly)) {
+        setStyleSheet(file.readAll());
+    }
+    else {
+      std::cout << "not opened\n";
+    }
+
+
+//    QRect screenGeometry = QGuiApplication::primaryScreen()->geometry();
+//    int x = (screenGeometry.width() - this->width()) / 2;
+//    int y = (screenGeometry.height() - this->height()) / 2;
+//    move(x, y);
     setWindowTitle("The mines Game");
     setWindowIcon(QIcon(":/icons/app_icon.png"));
-    setMinimumSize(cols * 30 + 50, rows * 30 + 200);
+    setMinimumSize(cols * 10 + 50, rows * 10 + 200);
 
     menu = this->menuBar();
     game = menu->addMenu("Game menu");
@@ -34,7 +47,6 @@ MainWindow::MainWindow(int rows, int cols, int mines, QWidget *parent)
     hlayout->setAlignment(Qt::AlignTop);
     vlayout->addLayout(hlayout);
     vlayout->addWidget(board);
-    vlayout->setAlignment(board, Qt::AlignCenter);
     QWidget* central = new QWidget(this);
     setCentralWidget(central);
     central->setLayout(vlayout);
@@ -43,29 +55,22 @@ MainWindow::MainWindow(int rows, int cols, int mines, QWidget *parent)
 void MainWindow::setPanel(int rows, int cols, int mines) {
     statusPanel = new StatusPanel(mines);
     statusPanel->show();
+    statusPanel->setObjectName("panel");
+
     connect(statusPanel, &StatusPanel::backtoMenu, this, [=]() {
-        WelcomeWindow* wm  = new WelcomeWindow();
-        wm->setAttribute(Qt::WA_DeleteOnClose);
-        wm->show();
-        this->close();
+        emit openWelcomeWindow();
     });
     connect(statusPanel, &StatusPanel::restartGame, this, [=]() {
-        MainWindow* main = new MainWindow(rows, cols, mines, nullptr);
-        main->setAttribute(Qt::WA_DeleteOnClose);
-        main->show();
-        this->close();
+        emit startNewGame(rows, cols, mines);
     });
 }
 
 void MainWindow::setActions() {
     connect(newGame, &QAction::triggered, [=]() {
-        WelcomeWindow* wm  = new WelcomeWindow();
-        wm->setAttribute(Qt::WA_DeleteOnClose);
-        wm->show();
-        this->close();
+        emit openWelcomeWindow();
     });
     connect(exit, &QAction::triggered, [=]() {
-        this->close();
+        emit exitGame();
     });
     connect(rules, &QAction::triggered, [=]() {
         QString rule =
@@ -80,22 +85,13 @@ void MainWindow::setActions() {
         QMessageBox::information(this, "Rules", rule);
     });
     connect(easy, &QAction::triggered, [=]() {
-        MainWindow* main  = new MainWindow(9, 9, 10);
-        main->setAttribute(Qt::WA_DeleteOnClose);
-        main->show();
-        this->close();
+        emit startNewGame(9, 9, 10);
     });
     connect(medium, &QAction::triggered, [=]() {
-        MainWindow* main  = new MainWindow(16, 16, 40);
-        main->setAttribute(Qt::WA_DeleteOnClose);
-        main->show();
-        this->close();
+        emit startNewGame(16, 16, 40);
     });
     connect(hard, &QAction::triggered, [=]() {
-        MainWindow* main  = new MainWindow(16, 30, 99);
-        main->setAttribute(Qt::WA_DeleteOnClose);
-        main->show();
-        this->close();
+        emit startNewGame(16, 30, 99);
     });
 }
 
@@ -103,6 +99,5 @@ void MainWindow::setBoard(int rows, int cols, int mines) {
     board = new BoardWidget(rows, cols, mines, this);
     board->show();
 }
-
 
 MainWindow::~MainWindow() {}

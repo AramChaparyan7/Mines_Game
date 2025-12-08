@@ -1,6 +1,8 @@
 #ifndef WELCOMEWINDOW_H
 #define WELCOMEWINDOW_H
 
+#include <QGuiApplication>
+#include <QScreen>
 #include "mainwindow.h"
 #include <QLabel>
 #include <QWidget>
@@ -14,9 +16,10 @@ class WelcomeWindow : public QMainWindow {
     Q_OBJECT
 
 public:
-    WelcomeWindow();
+    WelcomeWindow(QWidget* parent = nullptr);
     ~WelcomeWindow();
     void start(int rows, int cols, int mines);
+signals:
     void difficultySelected(int rows, int cols, int mines);
 
 

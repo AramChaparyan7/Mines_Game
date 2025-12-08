@@ -4,6 +4,7 @@ TEMPLATE = app
 TARGET = MyQtApp
 
 SOURCES += \
+    src/AppManager.cpp \
     src/boardwidget.cpp \
     src/cell.cpp \
     src/StatusPanel.cpp \
@@ -12,6 +13,7 @@ SOURCES += \
     src/mainwindow.cpp \
 
 HEADERS += \
+    include/AppManager.h \
     include/StatusPanel.h \
     include/WelcomeWindow.h \
     include/boardwidget.h \
@@ -24,4 +26,6 @@ RESOURCES += \
 INCLUDEPATH += include
 
 DISTFILES += \
+    resources/Game.qss \
+    resources/MainWindowStyle.qss \
     resources/WelcomeStyle.qss

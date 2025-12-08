@@ -1,8 +1,11 @@
 <RCC>
-    <qresource prefix="/i">
+    <qresource prefix="/">
         <file>icons/flag.png</file>
         <file>icons/mine.png</file>
+        <file>icons/WrongFlag.png</file>
         <file>icons/app_icon.png</file>
         <file>WelcomeStyle.qss</file>
+        <file>MainWindowStyle.qss</file>
+        <file>Game.qss</file>
     </qresource>
 </RCC>
